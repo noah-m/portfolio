@@ -65,7 +65,7 @@ On the old power board, two slide switches had to be set correctly before a lapt
 
 <Photo src={flashing} wide zoom alt="Schematic with two pairs of cross-coupled transistors for reset and boot, series resistors, and an AND gate that merges two serial lines" caption="Two sources, one ESP32. The buttons are there as a backup." />
 
-To load code, an ESP32 has to see its boot pin low at the moment it comes out of reset. Espressif's standard circuit does this with two cross-coupled transistors on the adapter's DTR and RTS lines. If both lines change together, which usually happens when you open a serial monitor, nothing happens:
+To load code, an ESP32 has to start in bootloader mode. It does that if its boot pin is low at the moment its reset pin goes from low back to high. The adapter controls both pins with its DTR and RTS lines. They can't be wired straight across, because most programs pull both lines low just to say that they're connected, so opening a serial monitor would hold reset low and the chip would never start. Espressif's standard circuit fixes that with two cross-coupled transistors, which only do something when the two lines are different:
 
 | DTR | RTS | Reset | Boot |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ To load code, an ESP32 has to see its boot pin low at the moment it comes out of
 | High | Low | **Low** | High |
 | Low | High | High | **Low** |
 
-The catch is that it can never hold reset and boot low at the same time. The capacitor on reset makes up for that. When the adapter swaps from one to the other, reset takes about 14 ms to rise, and by then boot is already low.
+The catch is that it can never hold reset and boot low at the same time. The capacitor on reset makes up for that. When the adapter swaps from one to the other, reset takes about 14 ms to go high again, and by then boot is already low.
 
 I kept that circuit and made it work for two computers at once. Each side has its own pair of transistors. They can only pull the lines low, so the two sides can't fight each other. The ESP32's transmit line fans out to both. The two receive lines meet at an AND gate. I expected to need an OR, until I worked through the fact that a UART line idles high.
 
