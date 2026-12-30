@@ -3,8 +3,6 @@ title: A robot that paints above the baseboard
 summary: It drives up to a wall, lines itself up, finds the top of the trim by touch, and paints a clean strip above it. No masking tape.
 where: UBC, year-long design course (IGEN 330)
 when: September 2024 to April 2025
-part: I led the integration in a team of six. The CAD of the whole robot, the wiring, the actuators, the homing and most of the control code are mine, and I did most of the work on the sensing and the guide wheels.
-tools: C++, Arduino Mega, Raspberry Pi Pico, I2C, SolidWorks, 3D printing, stepper, servo and DC motors
 order: 4
 cover: ./painting.jpg
 coverAlt: The robot beside a wooden baseboard, with a white painted strip on the wall behind it
@@ -18,6 +16,8 @@ import strip from './strip.jpg'
 import tests from './test-strips.jpg'
 
 We asked more than 35 people about painting, and the most common complaint was the preparation. For the strip just above the baseboard, that means taping first. So we built a robot that doesn't need the tape.
+
+I led the integration in a team of six. The SolidWorks CAD of the whole robot, the wiring, the actuators, the homing and most of the C++ control code are mine, and I did most of the work on the sensing and the guide wheels.
 
 <Labelled src={robot} alt="The finished robot on a workbench, seen from the front"
   points={[

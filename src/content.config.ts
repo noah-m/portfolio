@@ -14,8 +14,6 @@ const projects = defineCollection({
       summary: z.string(), // one or two sentences, shown on the front page and at the top of the project
       where: z.string(),
       when: z.string(),
-      part: z.string(), // what you did, and what others did
-      tools: z.string(),
       order: z.number(), // 1 is first on the front page
       cover: image(),
       coverAlt: z.string(),

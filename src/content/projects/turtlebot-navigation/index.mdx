@@ -3,8 +3,6 @@ title: A TurtleBot that plans its own path
 summary: We replaced the path planner and the controller in ROS 2's navigation stack with our own C++ plugins, and took a TurtleBot through an obstacle course.
 where: National University of Singapore (exchange)
 when: February to March 2026
-part: My own implementation of regulated pure pursuit, and an A* planner with line-of-sight pruning. Team of three.
-tools: ROS 2 Jazzy, Nav2, C++17, Gazebo, Foxglove, TurtleBot3
 order: 5
 cover: ./banner.png
 coverAlt: Two views of the same run. On the left, the robot's map with its planned path. On the right, the TurtleBot driving between obstacles.
@@ -20,6 +18,8 @@ import dashboard from './dashboard.png'
 <YouTube id="SYOMpuAP53I" poster={banner} label="TurtleBot driving the obstacle course" caption="The robot's map and planned path beside the real run." />
 
 ROS 2 comes with a navigation stack called Nav2 that can already do all of this. The assignment was to take out its planner and its controller and put in our own.
+
+There were three of us. I wrote my own implementation of regulated pure pursuit, and an A* planner with line-of-sight pruning.
 
 ## Following the path
 
