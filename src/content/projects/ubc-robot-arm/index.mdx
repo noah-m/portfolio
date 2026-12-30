@@ -5,10 +5,15 @@ where: University of British Columbia (co-op)
 when: September 2026 to now
 order: 3
 draft: true
-cover: ./cover.png
-coverAlt: Drawing of a robot arm reaching over a table. The arm's real position hangs 47 mm below the height it started at.
+cover: ./qarm.png
+coverAlt: A black tabletop robot arm with a gripper and a depth camera, with its base, shoulder, elbow, wrist and camera labelled
+coverFit: contain
 ---
+import Photo from '../../../components/Photo.astro'
 import SagChart from '../../../components/SagChart.astro'
+import arm from './qarm.png'
+
+<Photo src={arm} side alt="A black tabletop robot arm with a gripper and a depth camera" caption="One of the arms, a QArm. Photo: Quanser." />
 
 The course has four tabletop robot arms and 12 student teams. The labs go from following a path, to inverse kinematics and planning around obstacles, to pick and place with a depth camera in ROS 2.
 

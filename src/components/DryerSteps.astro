@@ -22,7 +22,7 @@ const layouts = [
       <svg class={name} viewBox={box} role={name === 'big' ? 'img' : undefined} aria-hidden={name === 'small' ? 'true' : undefined} aria-label={name === 'big' ? 'One person tins, one person scrubs, and the machine dries.' : undefined}>
         {jobs.map(([job, why], i) => (
           <g transform={at(i)}>
-            <rect class:list={['box', { mine: i === 2 }]} width="272" height="98" />
+            <rect class="box" width="272" height="98" />
             {i < 2 ? (
               <g transform="translate(48 28)" fill="none" stroke="var(--ink)" stroke-width="1.6"><circle cy="6" r="8" /><path d="M-15 44q0-24 15-24t15 24z" /></g>
             ) : (
