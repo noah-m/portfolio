@@ -35,7 +35,7 @@ a:hover { text-decoration-thickness: 4px; }
 .prose th, .prose td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { font-weight: 600; }
 .prose .katex-display { margin: 0 0 1.1em; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }
-.prose .katex-display > .katex { text-align: left; font-size: 1.15em; }
+.prose .katex-display > .katex { text-align: center; font-size: 1.15em; }
 
 figure { margin: 0; }
 figcaption { font-size: 15.5px; line-height: 1.45; color: var(--soft); padding-top: 9px; max-width: 660px; }

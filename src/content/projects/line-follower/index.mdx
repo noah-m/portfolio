@@ -1,6 +1,6 @@
 ---
 title: A line follower that says what it's doing
-summary: It drives itself along a black line, through sharp corners, crossings and gaps, and shows an arrow for whatever it's about to do. As far as I know, it was the only one in the class to finish the hardest track.
+summary: It drives itself along a black line and shows an arrow for whatever it's about to do.
 where: UBC, second-year individual project (IGEN 230)
 when: September to December 2023
 order: 8
@@ -17,7 +17,7 @@ import caps from './underside-motor-capacitors.jpg'
 
 <Photo src={whole} wide alt="The line follower on a white background" />
 
-There were four tracks, from wide curves up to right angles packed close together with gaps in the line. Most people got through the first two in days and then ran into unpredictable behaviour that they tried to fix in code. I spent that time on the sensors. It made me one of the last to finish the first track, and it paid off on the fourth.
+There were four tracks, from wide curves up to right angles packed close together with gaps in the line. Most people got through the first two in days and then ran into unpredictable behaviour that they tried to fix in code. I spent that time on the sensors. It made me one of the last to finish the first track, and it paid off on the fourth. As far as I know, mine was the only one in the class to finish that one.
 
 <Video tall src="/video/line-follower.mp4" poster={still} label="The robot driving the third track" caption="The third track, at double speed." />
 
@@ -25,7 +25,7 @@ There were four tracks, from wide curves up to right angles packed close togethe
 
 Five photoreflective sensors sit in a resin-printed bracket on their own soldered board. Two screws and one ribbon cable take the whole thing off, and nothing can shake loose.
 
-They don't agree with each other, though. Looking at the same black line, one sensor reads 800 and another reads 492, so no single threshold works for all five. A separate calibration program learns the darkest and brightest reading of each one, and after that they all give a number from 0 to 100.
+Each one has its own offset and gain, though. Looking at the same black line, one sensor reads 800 and another reads 492, so no single threshold works for all five. A separate calibration program records the minimum and maximum of each one, and every reading is normalized to between 0 and 100.
 
 <Photo src={sensors} alt="A row of five sensors in a grey bracket above a green circuit board" caption="The sensor board." />
 
@@ -35,7 +35,7 @@ They don't agree with each other, though. Looking at the same black line, one se
 
 When an outer sensor sees black, it could be a corner or another line crossing at an angle. The robot creeps forward for a moment to check whether the opposite side trips too. If it doesn't, the robot backs up and turns.
 
-On the hardest track, that only worked if the robot was already straight. So it remembers its last move, and if that was a curve, it backs up and lines itself up before it checks. It also times its turns. If a left turn takes longer than 2.8 seconds, it has probably swept past a gap in the line, so it turns back half as far.
+On the hardest track, that only worked if the robot was already straight. So it remembers its last move, and if that was a curve, it backs up and lines itself up before it checks. It also times its turns. If a left turn rotates by about 180 degrees, it has probably swept past a gap in the line, so it turns back half as far.
 
 ## An accidental fix
 
