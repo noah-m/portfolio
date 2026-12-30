@@ -25,8 +25,8 @@ We asked more than 35 people about painting, and the most common complaint was t
     { x: 24, y: 34, text: 'A stepper motor rolls up a tube of paint, like getting the last bit out of a toothpaste tube.' },
     { x: 69, y: 46, text: 'The paint comes out through a sponge with a cloth over it.' },
     { x: 91, y: 27, text: 'Two guide wheels roll along the wall and keep the distance constant.' },
-    { x: 31, y: 56, text: 'A servo with a rack and pinion slides the limit switches out to reach the wall.' },
-    { x: 41, y: 71, text: 'One switch touches the wall. The other lands on top of the trim.' },
+    { x: 29.5, y: 61.8, text: 'A servo with a rack and pinion slides the limit switches out to reach the wall.' },
+    { x: 47, y: 67.5, text: 'One switch touches the wall. The other lands on top of the trim.' },
     { x: 60, y: 64, text: 'A stepper and a screw drive raise and lower the whole paint system.' },
     { x: 40, y: 90, text: 'Omni wheels let it drive sideways. UBC Thunderbots gave us these.' },
   ]} />
@@ -35,7 +35,7 @@ We asked more than 35 people about painting, and the most common complaint was t
 
 A Raspberry Pi Pico reads the distance sensor and decides what to do next. It sends commands over I2C to an Arduino Mega, which runs the motors and the limit switches.
 
-<Video tall src="/video/wall-painting-robot.mp4" poster={still} label="The robot lining up, finding the trim and painting" caption="A full run, April 2025. It starts painting after about 37 seconds." />
+<Video tall src="/video/wall-painting-robot.mp4" poster={still} label="The robot lining up, finding the trim and painting" caption="A full run, April 2025. Lining up is sped up 4×, and the painting is at real speed." />
 
 1. **Home.** On power-up, the paint system rises until it clicks a limit switch at the top. That's zero for the stepper.
 2. **Line up.** The robot compares the distance on its left with the distance on its right, and turns until they match within 4 mm.

@@ -1,43 +1,38 @@
 ---
-// Drawing for the dryer page: who does what, before and after.
-const row = (y: number, machine: boolean) => ({ y, machine })
-const rows = [row(56, false), row(196, true)]
-// Outline of a gear with n teeth, centred on 0,0
-const gear = (r: number, n: number, turn = 0) => {
-  const at = (a: number, d: number) => `${(Math.cos(a) * d).toFixed(1)} ${(Math.sin(a) * d).toFixed(1)}`
-  const t = (2 * Math.PI) / n
-  return 'M' + Array.from({ length: n }, (_, i) => { const a = i * t + turn; return [at(a - t * 0.27, r), at(a - t * 0.16, r + 5), at(a + t * 0.16, r + 5), at(a + t * 0.27, r)].join('L') }).join('L') + 'Z'
-}
+import Machine from './DryerMachine.astro'
+// Drawing for the dryer page: the three jobs, with the machine seen from above doing the third.
+const Y = 156 // height of the sheet's path
+const jobs = [['Tin', 'dip in solder'], ['Scrub', 'wash off the flux']]
+const label = 'Three jobs in a row. One person tins, one person scrubs, and the machine dries. Seen from above, the sheet goes through a pair of rollers, between two air knives, and out through a second pair of rollers.'
 ---
 
 <figure class="wide">
   <div class="drawing">
-    <svg viewBox="0 0 1000 300" style="min-width:640px" role="img" aria-labelledby="ds-t">
-      <title id="ds-t">Before: one person tins, one scrubs, one dries. After: one person tins, one scrubs and feeds the sheet into the machine, and the machine dries it.</title>
-      {rows.map(({ y, machine }) => (
-        <g>
-          <text x="0" y={y + 38} class="strong">{machine ? 'After' : 'Before'}</text>
-          <text x="0" y={y + 58} class="soft">{machine ? '2 people' : '3 people'}</text>
-          {[['Tin', 'dip in solder'], ['Scrub', 'wash off the flux'], ['Dry', 'before it corrodes']].map(([name, time], i) => (
-            <g>
-              {i > 0 && <path class="wire" d={`M${150 + i * 290 - 70} ${y + 45}h62m-9 -7l9 7l-9 7`} />}
-              <rect class:list={['box', { mine: machine && i === 2 }]} x={150 + i * 290} y={y} width="212" height="90" />
-              {machine && i === 2 && (
-                <g fill="#fff" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
-                  <g transform={`translate(${150 + i * 290 + 30} ${y + 33})`}><path d={gear(13, 9)} /><circle r="4" /></g>
-                  <g transform={`translate(${150 + i * 290 + 50} ${y + 61})`}><path d={gear(11, 8, 0.25)} /><circle r="3.4" /></g>
-                </g>
-              )}
-              {!(machine && i === 2) && (
-                <g transform={`translate(${150 + i * 290 + 34} ${y + 24})`} fill="none" stroke="var(--ink)" stroke-width="1.6"><circle cx="0" cy="6" r="8" /><path d="M-15 44q0-24 15-24t15 24z" /></g>
-              )}
-              <text x={150 + i * 290 + (machine && i === 2 ? 76 : 66)} y={y + 40} class="strong">{name}</text>
-              <text x={150 + i * 290 + (machine && i === 2 ? 76 : 66)} y={y + 61}>{machine && i === 2 ? 'the machine' : time}</text>
-            </g>
-          ))}
+    <svg class="big" viewBox="-1 0 1002 290" role="img" aria-labelledby="ds-t">
+      <title id="ds-t">{label}</title>
+      {jobs.map(([name, why], i) => (
+        <g transform={`translate(${i * 232} ${Y - 48})`}>
+          <rect class="box" width="196" height="96" />
+          <g transform="translate(33 27)" fill="none" stroke="var(--ink)" stroke-width="1.6"><circle cy="6" r="8" /><path d="M-15 44q0-24 15-24t15 24z" /></g>
+          <text x="62" y="43" class="strong">{name}</text>
+          <text x="62" y="65">{why}</text>
+          <path class="wire" d="M196 48h30m-9 -7l9 7l-9 7" />
         </g>
       ))}
+      <g transform="translate(464 0)"><Machine /></g>
+    </svg>
+    <svg class="small" viewBox="-1 -1 538 441" aria-hidden="true" style="font-size:22px">
+      {jobs.map(([name, why], i) => (
+        <g transform={`translate(${i * 288} 0)`}>
+          <rect class="box" width="248" height="104" />
+          <g transform="translate(34 30)" fill="none" stroke="var(--ink)" stroke-width="1.8"><circle cy="6" r="8" /><path d="M-15 44q0-24 15-24t15 24z" /></g>
+          <text x="64" y="45" class="strong">{name}</text>
+          <text x="64" y="73">{why}</text>
+        </g>
+      ))}
+      <path class="wire" d="M248 52h38m-9 -7l9 7l-9 7M412 104v52m-7 -9l7 9l7 -9" />
+      <g transform="translate(0 156)"><Machine line={27} /></g>
     </svg>
   </div>
-  <figcaption><span class="key"></span>Whoever scrubs a sheet now feeds it straight in.</figcaption>
+  <figcaption>Drying used to take a third person. Now whoever scrubs a sheet feeds it straight in.</figcaption>
 </figure>
